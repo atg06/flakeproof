@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.acme.OrderServiceTest" time="3.2" tests="5" errors="1" skipped="0" failures="1">
+  <properties>
+    <property name="java.version" value="21.0.2"/>
+  </properties>
+  <testcase name="testPlace" classname="com.acme.OrderServiceTest" time="0.12"/>
+  <testcase name="testAsync" classname="com.acme.OrderServiceTest" time="1.5">
+    <flakyFailure message="expected:&lt;1&gt; but was:&lt;0&gt;" type="java.lang.AssertionError">
+      <stackTrace>java.lang.AssertionError: expected:&lt;1&gt; but was:&lt;0&gt;
+	at com.acme.OrderServiceTest.testAsync(OrderServiceTest.java:55)</stackTrace>
+      <system-out>retrying...</system-out>
+    </flakyFailure>
+    <flakyError message="connect timed out" type="java.net.SocketTimeoutException">
+      <stackTrace>java.net.SocketTimeoutException: connect timed out</stackTrace>
+    </flakyError>
+    <system-out><![CDATA[log line <1>
+log line 2]]></system-out>
+  </testcase>
+  <testcase name="testHard" classname="com.acme.OrderServiceTest" time="0.9">
+    <failure message="nope" type="java.lang.AssertionError">java.lang.AssertionError: nope
+	at com.acme.OrderServiceTest.testHard(OrderServiceTest.java:80)</failure>
+    <rerunFailure message="nope" type="java.lang.AssertionError">
+      <stackTrace>java.lang.AssertionError: nope (rerun 1)</stackTrace>
+    </rerunFailure>
+    <rerunError message="NPE" type="java.lang.NullPointerException">
+      <stackTrace>java.lang.NullPointerException</stackTrace>
+    </rerunError>
+  </testcase>
+  <testcase name="testCrash" classname="com.acme.OrderServiceTest" time="0.2">
+    <error message="Cannot connect" type="java.io.IOException">java.io.IOException: Cannot connect
+	at com.acme.Db.open(Db.java:10)</error>
+    <system-out><![CDATA[stdout noise]]></system-out>
+  </testcase>
+  <testcase name="testSkipped" classname="com.acme.OrderServiceTest" time="0">
+    <skipped message="@Disabled"/>
+  </testcase>
+</testsuite>

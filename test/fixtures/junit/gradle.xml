@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acme.CalcTest" tests="3" skipped="1" failures="1" errors="0" timestamp="2026-12-17T06:00:00" hostname="gradle-box" time="0.050">
+  <properties/>
+  <testcase name="adds()" classname="com.acme.CalcTest" time="0.010"/>
+  <testcase name="divides()" classname="com.acme.CalcTest" time="0.030">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;2&gt; but was: &lt;3&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;2&gt; but was: &lt;3&gt;
+	at app//com.acme.CalcTest.divides(CalcTest.java:20)
+</failure>
+  </testcase>
+  <testcase name="ignored()" classname="com.acme.CalcTest" time="0.000">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

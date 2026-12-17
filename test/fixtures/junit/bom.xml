@@ -1,0 +1,2 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="bom"><testcase classname="b" name="ok" time="0.1"/><testcase classname="b" name="bad" time="0.1"><failure message="x"/></testcase></testsuite>

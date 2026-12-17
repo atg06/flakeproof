@@ -1,0 +1,42 @@
+{
+  "name": "flakeproof",
+  "version": "0.1.0",
+  "description": "Find, prove and fence off flaky tests. Any language, any framework that writes JUnit XML. Local-first, zero services.",
+  "type": "module",
+  "bin": {
+    "flakeproof": "bin/flakeproof.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "prepack": "node scripts/prepack-readme.js",
+    "postpack": "node scripts/prepack-readme.js --clean"
+  },
+  "keywords": [
+    "flaky-tests",
+    "junit",
+    "ci",
+    "testing",
+    "quarantine",
+    "github-actions",
+    "pytest",
+    "jest",
+    "vitest",
+    "go",
+    "maven"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "fast-xml-parser": "^4.5.7"
+  }
+}

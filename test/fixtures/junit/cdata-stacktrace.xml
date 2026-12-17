@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<testsuite name="cdata">
+  <testcase classname="c.Stack" name="parses angle &lt;brackets&gt;" time="0.5">
+    <failure message=""><![CDATA[Error: Unexpected token < in JSON at position 0
+    at JSON.parse (<anonymous>)
+    at parse (a & b.js:1:1) &amp; literal text kept raw in CDATA]]></failure>
+  </testcase>
+</testsuite>

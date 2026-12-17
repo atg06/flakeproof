@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="1" errors="0" skipped="1" time="0.512">
+	<testsuite name="github.com/acme/app/pkg/cache" tests="4" failures="1" errors="0" id="0" hostname="runner" time="0.512" timestamp="2026-12-17T07:00:00Z">
+		<properties>
+			<property name="go.version" value="go1.23.1"></property>
+		</properties>
+		<testcase name="TestGet" classname="github.com/acme/app/pkg/cache" time="0.010"></testcase>
+		<testcase name="TestGet/miss" classname="github.com/acme/app/pkg/cache" time="0.000"></testcase>
+		<testcase name="TestExpire" classname="github.com/acme/app/pkg/cache" time="0.500">
+			<failure message="Failed" type="">    cache_test.go:42: expected entry to expire, got value &#34;x&#34;&#xA;--- FAIL: TestExpire (0.50s)</failure>
+		</testcase>
+		<testcase name="TestSkipMe" classname="github.com/acme/app/pkg/cache" time="0.000">
+			<skipped message="skipped: needs redis"></skipped>
+		</testcase>
+	</testsuite>
+</testsuites>

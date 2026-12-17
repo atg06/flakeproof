@@ -1,0 +1,76 @@
+name: flakeproof
+description: Find, prove and fence off flaky tests. Guard CI with a quarantine list, hunt for flakes, or publish a flaky-test report.
+author: flakeproof
+branding:
+  icon: shield
+  color: green
+inputs:
+  mode:
+    description: "guard (run tests, ignore quarantined failures), hunt (run tests N times) or report (analyse history)."
+    required: false
+    default: guard
+  command:
+    description: "Test command for guard and hunt. It must write JUnit XML (see 'junit')."
+    required: false
+    default: ''
+  junit:
+    description: "Glob/pattern of the JUnit XML the command writes (hunt: may contain {run}). Empty uses flakeproof.config.json."
+    required: false
+    default: ''
+  runs:
+    description: "Number of executions for mode hunt."
+    required: false
+    default: '10'
+  fail-on-flaky:
+    description: "mode report: fail the step when a non-quarantined flaky test exists."
+    required: false
+    default: 'false'
+  working-directory:
+    description: "Directory to run in."
+    required: false
+    default: '.'
+  node-version:
+    description: "Node.js version used to run flakeproof (>= 20)."
+    required: false
+    default: '20'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Install flakeproof dependencies
+      shell: bash
+      run: npm ci --omit=dev --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
+    - name: Run flakeproof
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        FP_BIN: ${{ github.action_path }}/bin/flakeproof.js
+        FP_MODE: ${{ inputs.mode }}
+        FP_COMMAND: ${{ inputs.command }}
+        FP_JUNIT: ${{ inputs.junit }}
+        FP_RUNS: ${{ inputs.runs }}
+        FP_FAIL_ON_FLAKY: ${{ inputs.fail-on-flaky }}
+      run: |
+        set -euo pipefail
+        junit_args=()
+        if [ -n "$FP_JUNIT" ]; then junit_args=(--junit "$FP_JUNIT"); fi
+        case "$FP_MODE" in
+          guard)
+            [ -n "$FP_COMMAND" ] || { echo "::error::input 'command' is required for mode guard"; exit 2; }
+            node "$FP_BIN" guard ${junit_args[@]+"${junit_args[@]}"} -- "$FP_COMMAND"
+            ;;
+          hunt)
+            [ -n "$FP_COMMAND" ] || { echo "::error::input 'command' is required for mode hunt"; exit 2; }
+            node "$FP_BIN" hunt --runs "$FP_RUNS" ${junit_args[@]+"${junit_args[@]}"} -- "$FP_COMMAND"
+            ;;
+          report)
+            extra=()
+            if [ "$FP_FAIL_ON_FLAKY" = "true" ]; then extra=(--fail-on-flaky); fi
+            node "$FP_BIN" report ${extra[@]+"${extra[@]}"}
+            ;;
+          *)
+            echo "::error::unknown mode '$FP_MODE' (guard, hunt or report)"; exit 2
+            ;;
+        esac

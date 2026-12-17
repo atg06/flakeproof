@@ -1,0 +1,19 @@
+node_modules/
+.flakeproof/
+*.log
+
+# Added by pre-publish check
+dist/
+coverage/
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db
+*.orig
+*.rej
+ofis/
+.claude/

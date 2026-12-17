@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="4" failures="1" errors="0" time="2.417">
+  <testsuite name="Cart totals" errors="0" failures="1" skipped="1" timestamp="2026-12-17T09:12:01" time="1.9" tests="3">
+    <testcase classname="Cart totals adds tax" name="Cart totals adds tax" time="0.004">
+    </testcase>
+    <testcase classname="Cart totals rounds &amp; caps" name="Cart totals rounds &amp; caps" time="0.012">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 10.01
+Received: 10.009999999999998
+    at Object.&lt;anonymous&gt; (src/cart.test.js:21:31)</failure>
+    </testcase>
+    <testcase classname="Cart totals todo" name="Cart totals todo" time="0">
+      <skipped/>
+    </testcase>
+  </testsuite>
+  <testsuite name="Login" errors="0" failures="0" skipped="0" timestamp="2026-12-17T09:12:02" time="0.5" tests="1">
+    <testcase classname="Login works" name="Login works" time="0.5"/>
+  </testsuite>
+</testsuites>

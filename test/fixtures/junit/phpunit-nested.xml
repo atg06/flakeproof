@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Project" tests="4" assertions="6" errors="1" failures="1" skipped="1" time="0.123456">
+    <testsuite name="Unit" tests="3" assertions="4" errors="0" failures="1" skipped="1" time="0.1">
+      <testsuite name="App\Tests\MoneyTest" file="/srv/app/tests/MoneyTest.php" tests="3" assertions="4" errors="0" failures="1" skipped="1" time="0.1">
+        <testcase name="testAdd" file="/srv/app/tests/MoneyTest.php" line="12" class="App\Tests\MoneyTest" classname="App.Tests.MoneyTest" assertions="1" time="0.001"/>
+        <testcase name="testRound" file="/srv/app/tests/MoneyTest.php" line="20" class="App\Tests\MoneyTest" classname="App.Tests.MoneyTest" assertions="1" time="0.002">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">App\Tests\MoneyTest::testRound
+Failed asserting that 10.1 matches expected 10.2.
+
+/srv/app/tests/MoneyTest.php:22</failure>
+        </testcase>
+        <testcase name="testLater" file="/srv/app/tests/MoneyTest.php" line="30" class="App\Tests\MoneyTest" classname="App.Tests.MoneyTest" assertions="0" time="0.000">
+          <skipped/>
+        </testcase>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" file="/srv/app/tests/Feature/ApiTest.php" tests="1" assertions="2" errors="1" failures="0" skipped="0" time="0.02">
+      <testcase name="testApi" class="Tests\Feature\ApiTest" classname="Tests.Feature.ApiTest" assertions="0" time="0.02">
+        <error type="RuntimeException">Tests\Feature\ApiTest::testApi
+RuntimeException: upstream down</error>
+      </testcase>
+    </testsuite>
+  </testsuite>
+</testsuites>

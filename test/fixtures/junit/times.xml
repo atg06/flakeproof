@@ -1,0 +1,12 @@
+<testsuites>
+  <testsuite name="times">
+    <testcase classname="t" name="no_time"/>
+    <testcase classname="t" name="comma" time="1,234"/>
+    <testcase classname="t" name="seconds" time="2.5"/>
+    <testcase classname="t" name="thousands" time="1,234.5"/>
+    <testcase classname="t" name="garbage" time="n/a"/>
+    <testcase classname="t" name="hms" time="00:01:02.5"/>
+    <testcase classname="t" name="empty" time=""/>
+    <testcase classname="t" name="negative" time="-3"/>
+  </testsuite>
+</testsuites>

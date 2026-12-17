@@ -1,0 +1,47 @@
+name: Feature request
+description: Suggest a new capability or an improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: flakeproof is local-first with zero services and no network calls in v1. Please keep proposals within that scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that flakeproof does not support today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behaviour you would like, including the command or option if you have one in mind.
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Test framework or format involved
+      multiple: true
+      options:
+        - JUnit XML in general
+        - pytest
+        - Jest / Vitest
+        - Go
+        - Maven / Gradle
+        - PHPUnit
+        - .NET
+        - node:test
+        - Other
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and found no duplicate.
+          required: true

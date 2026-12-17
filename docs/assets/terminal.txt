@@ -1,0 +1,23 @@
+[1/12] exit 1, 5 tests, 1 failed (0.1s)
+[2/12] exit 1, 5 tests, 1 failed (0.1s)
+[3/12] exit 1, 5 tests, 1 failed (0.1s)
+[4/12] exit 1, 5 tests, 1 failed (0.1s)
+[5/12] exit 0, 5 tests, 0 failed (0.1s)
+[6/12] exit 1, 5 tests, 3 failed (0.1s)
+[7/12] exit 0, 5 tests, 0 failed (0.1s)
+[8/12] exit 0, 5 tests, 0 failed (0.1s)
+[9/12] exit 1, 5 tests, 1 failed (0.1s)
+[10/12] exit 1, 5 tests, 2 failed (0.1s)
+[11/12] exit 1, 5 tests, 1 failed (0.1s)
+[12/12] exit 1, 5 tests, 1 failed (0.1s)
+
+Hunt result (12 runs recorded):
+Flaky tests (4)
+SCORE  FAIL%  RUNS FLIPS  TEST                                                          HINT
+   65  33.3%    12     7  checkout demo::cart loads within the time budget              timeout
+   57    25%    12     6  checkout demo::cart shows all items                           
+   54    25%    12     5  checkout demo::invoice date matches the server clock          time-dependent
+   43  16.7%    12     4  checkout demo::payment gateway call succeeds                  network
+
+5 tests in 12 runs: 4 flaky, 0 broken, 1 stable, 0 insufficient data, 0 skipped, 2026-12-17 to 2026-12-17
+History: 12 runs, 4 flaky test(s) overall. Next: flakeproof report, flakeproof quarantine suggest

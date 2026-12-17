@@ -1,0 +1,12 @@
+{
+  "name": "flakeproof-demo-node-test",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "flakeproof demo: node:test suite with deterministic flaky tests",
+  "scripts": {
+    "test": "node --test demo/*.demo.js",
+    "predemo": "node -e \"require('node:fs').mkdirSync('reports', { recursive: true })\"",
+    "demo": "flakeproof hunt --runs 12 --junit 'reports/junit-{run}.xml' -- node --test --test-reporter=junit --test-reporter-destination=reports/junit-{run}.xml demo/*.demo.js"
+  }
+}

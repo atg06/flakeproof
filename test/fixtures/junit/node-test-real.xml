@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="math" time="0.003223" disabled="0" errors="0" tests="4" failures="2" skipped="1" hostname="vm">
+		<testcase name="adds" time="0.000493" classname="test"/>
+		<testcase name="fails" time="0.000547" classname="test" failure="2 == 3">
+			<failure type="testCodeFailure" message="2 == 3">
+Error [ERR_TEST_FAILURE]: 2 == 3
+    at async Promise.all (index 0) {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: 2 == 3
+      at TestContext.&lt;anonymous> (file:///tmp/gen/nd/s.test.js:5:30)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: '==',
+    diff: 'simple'
+  }
+}
+			</failure>
+		</testcase>
+		<testcase name="skips" time="0.000372" classname="test">
+			<skipped type="skipped" message="nope"/>
+		</testcase>
+		<testcase name="throws" time="0.001044" classname="test" failure="kaboom &lt;&amp;> &amp;quot;q&amp;quot;">
+			<failure type="testCodeFailure" message="kaboom &lt;&amp;> &amp;quot;q&amp;quot;">
+[Error [ERR_TEST_FAILURE]: kaboom &lt;&amp;> "q"] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: Error: kaboom &lt;&amp;> "q"
+      at TestContext.&lt;anonymous> (file:///tmp/gen/nd/s.test.js:7:30)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+}
+			</failure>
+		</testcase>
+	</testsuite>
+	<testcase name="top level" time="0.000123" classname="test"/>
+	<!-- tests 5 -->
+	<!-- suites 1 -->
+	<!-- pass 2 -->
+	<!-- fail 2 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 1 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 52.401956 -->
+</testsuites>
