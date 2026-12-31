@@ -37,6 +37,6 @@
   ],
   "license": "Apache-2.0",
   "dependencies": {
-    "fast-xml-parser": "^5.12.1"
+    "fast-xml-parser": "^5.12.2"
   }
 }
